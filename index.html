@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITR-2 Worksheet — FY 2025-26 (AY 2026-27)</title>
+<style>
+  :root{
+    --paper:#FAF8F2; --card:#FFFFFF; --ink:#21251F; --muted:#6B6F66;
+    --rule:#DCD6C4; --rule-soft:#EAE5D6;
+    --green:#0E5C3F; --green-soft:#E7F0EB;
+    --ochre:#A35A00; --ochre-soft:#F6EBDB;
+    --red:#9C2B1F; --red-soft:#F5E4E1;
+    --mono:ui-monospace,'SF Mono','Cascadia Mono','Consolas',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:80px}
+  .num,input.cell,td.calc{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  #stickybar{position:sticky;top:0;z-index:50;background:var(--ink);color:#F3F1E8;
+    display:flex;align-items:center;gap:18px;padding:9px 22px;font-size:13px;flex-wrap:wrap}
+  #stickybar .lbl{opacity:.65;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+  #stickybar .val{font-family:var(--mono);font-size:15px}
+  #stickybar .pill{margin-left:auto;background:var(--green);padding:5px 14px;border-radius:3px;font-family:var(--mono);font-size:15px;font-weight:600}
+  #stickybar .pill.payable{background:var(--red)}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  header.mast{padding:34px 0 22px;border-bottom:3px double var(--rule)}
+  header.mast h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:30px;letter-spacing:-.01em}
+  header.mast .sub{color:var(--muted);margin-top:6px;font-size:14px}
+  .disclaimer{margin-top:14px;background:var(--ochre-soft);border-left:4px solid var(--ochre);
+    padding:10px 14px;font-size:13.5px;color:#5c3a10}
+
+  section.sch{background:var(--card);border:1px solid var(--rule);margin-top:26px}
+  section.sch>.head{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rule);background:#FCFBF7;flex-wrap:wrap}
+  section.sch>.head .tag{font-family:var(--mono);font-size:11px;color:var(--green);border:1px solid var(--green);
+    padding:2px 7px;border-radius:2px;letter-spacing:.05em;white-space:nowrap}
+  section.sch>.head h2{font-size:16.5px;font-weight:650}
+  section.sch>.head .where{margin-left:auto;font-size:12px;color:var(--muted);font-style:italic}
+  section.sch>.body{padding:16px 18px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+    text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--rule);font-weight:600}
+  td{padding:6px 8px;border-bottom:1px solid var(--rule-soft);vertical-align:middle}
+  th.r,td.r{text-align:right}
+  tr.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:650;background:#FCFBF7}
+  td.neg{color:var(--red)}
+
+  input.cell{border:none;border-bottom:1px dashed var(--rule);background:transparent;width:110px;
+    padding:3px 4px;font-size:13.5px;text-align:right;color:var(--ink)}
+  input.cell:focus{outline:none;border-bottom:1.5px solid var(--green);background:var(--green-soft)}
+  input.cell.wide{width:100%;text-align:left}
+  input.cell.mid{width:90px;text-align:left}
+  input.cell.tiny{width:64px}
+  .fieldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 26px}
+  .field{padding:7px 0;border-bottom:1px solid var(--rule-soft)}
+  .field .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .field .v{font-family:var(--mono);font-size:14.5px;margin-top:2px;display:flex;align-items:center;gap:8px}
+
+  button.copy{font:11px var(--mono);border:1px solid var(--rule);background:#fff;color:var(--muted);
+    padding:2px 8px;border-radius:2px;cursor:pointer;flex-shrink:0}
+  button.copy:hover{border-color:var(--green);color:var(--green)}
+  button.copy.done{background:var(--green);border-color:var(--green);color:#fff}
+  button.del{font:12px var(--mono);border:none;background:none;color:var(--red);cursor:pointer;padding:0 4px}
+  button.add{font:12.5px system-ui;border:1px dashed var(--rule);background:none;color:var(--muted);
+    padding:5px 12px;cursor:pointer;margin-top:8px;border-radius:2px}
+  button.add:hover{border-color:var(--green);color:var(--green)}
+
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .note b{color:var(--ink)}
+  .flag{background:var(--ochre-soft);border-left:3px solid var(--ochre);padding:8px 12px;font-size:12.5px;color:#5c3a10;margin-top:10px}
+  .okflag{background:var(--green-soft);border-left:3px solid var(--green);padding:8px 12px;font-size:12.5px;color:#0d3d2a;margin-top:10px}
+
+  ul.docs{list-style:none}
+  ul.docs li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule-soft);font-size:14px}
+  ul.docs input[type=checkbox]{margin-top:4px;accent-color:var(--green);width:15px;height:15px}
+  ul.docs .why{display:block;font-size:12px;color:var(--muted)}
+
+  /* upload zone */
+  .dzgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .dz{border:2px dashed var(--rule);padding:18px 16px;text-align:center;cursor:pointer;background:#FCFBF7;position:relative}
+  .dz:hover,.dz.over{border-color:var(--green);background:var(--green-soft)}
+  .dz.ok{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+  .dz.err{border-color:var(--red);background:var(--red-soft)}
+  .dz h4{font-size:14px}
+  .dz .req{font-size:10px;letter-spacing:.08em;color:#fff;background:var(--green);padding:2px 7px;border-radius:2px;vertical-align:2px}
+  .dz .opt{font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);padding:1.5px 7px;border-radius:2px;vertical-align:2px}
+  .dz p{font-size:12px;color:var(--muted);margin-top:5px}
+  .dz .status{font-family:var(--mono);font-size:12px;margin-top:8px;min-height:16px}
+  .dz input[type=file]{display:none}
+  .pwbox{margin-top:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+  .pwbox.show{display:flex}
+  .pwbox input{border:1px solid var(--rule);padding:7px 10px;font-family:var(--mono);font-size:13.5px;min-width:260px}
+  .pwbox button{font:13px system-ui;border:1px solid var(--ink);background:#fff;padding:7px 14px;cursor:pointer}
+  #report{display:none;margin-top:16px;border:1px solid var(--rule);background:#FCFBF7;padding:12px 14px;
+    font-family:var(--mono);font-size:12.5px;line-height:1.7;max-height:340px;overflow:auto}
+  #report .ok::before{content:"✓ ";color:var(--green);font-weight:700}
+  #report .warn::before{content:"! ";color:var(--ochre);font-weight:700}
+  #report .err::before{content:"✗ ";color:var(--red);font-weight:700}
+
+  .regimes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.regimes{grid-template-columns:1fr}}
+  .regime{border:1.5px solid var(--rule);padding:14px 16px}
+  .regime.winner{border-color:var(--green);background:var(--green-soft)}
+  .regime h3{font-size:14px;display:flex;align-items:center;gap:8px}
+  .regime .win{font-size:10px;background:var(--green);color:#fff;padding:2px 7px;border-radius:2px;letter-spacing:.06em}
+  .regime table{margin-top:8px;font-size:13px}
+  .bigresult{margin-top:18px;border:2px solid var(--ink);padding:16px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .bigresult .amt{font-family:var(--mono);font-size:30px;font-weight:700}
+  .bigresult.refund .amt{color:var(--green)}
+  .bigresult.payable .amt{color:var(--red)}
+
+  .toolrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .toolrow button,.toolrow label.btn{font:13px system-ui;border:1px solid var(--ink);background:#fff;padding:6px 14px;cursor:pointer;border-radius:2px}
+  .toolrow button:hover,.toolrow label.btn:hover{background:var(--ink);color:#fff}
+
+  .hragrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+  .hragrid label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block}
+  .hragrid input,.hragrid select{width:100%;border:1px solid var(--rule);padding:6px;font-family:var(--mono);font-size:13.5px;background:#fff}
+
+  .gfbadge{font-size:9.5px;letter-spacing:.05em;background:var(--ochre-soft);color:#5c3a10;border:1px solid var(--ochre);
+    padding:1px 5px;border-radius:2px;margin-left:6px;white-space:nowrap}
+
+  footer{margin-top:36px;padding:18px 0;border-top:3px double var(--rule);color:var(--muted);font-size:12.5px}
+  @media print{#stickybar,.toolrow,button.copy,button.del,button.add,#s-upload{display:none!important}
+    body{background:#fff;padding-bottom:0} section.sch{break-inside:avoid;border-color:#bbb}}
+</style>
+</head>
+<body>
+
+<div id="stickybar">
+  <span><span class="lbl">Form</span> <span class="val">ITR-2</span></span>
+  <span><span class="lbl">AY</span> <span class="val">2026-27</span></span>
+  <span><span class="lbl">Better regime</span> <span class="val" id="sb-regime">—</span></span>
+  <span><span class="lbl">Total tax</span> <span class="val" id="sb-tax">—</span></span>
+  <span class="pill" id="sb-result">—</span>
+</div>
+
+<div class="wrap">
+
+<header class="mast">
+  <h1>Income-tax Return Worksheet — FY 2025-26</h1>
+  <div class="sub">Upload your AIS, get a portal-ready computation · Assessment Year 2026-27 · works for ITR-1 and ITR-2 situations (salary, capital gains, dividends, interest)</div>
+  <div class="disclaimer"><b>Privacy:</b> your documents are read entirely inside your browser and never uploaded anywhere —
+  the page makes exactly one network request, to fetch the open-source PDF reader (Mozilla pdf.js) from a public CDN.
+  <b>This is a personal worksheet, not the official portal</b>; file at incometax.gov.in and treat Form 26AS as the
+  final word on TDS/TCS. Nothing here is professional tax advice.</div>
+</header>
+
+<!-- ============ UPLOAD ============ -->
+<section class="sch" id="s-upload">
+  <div class="head"><span class="tag">STEP 1</span><h2>Upload your documents</h2><span class="where">read locally — nothing leaves this device</span></div>
+  <div class="body">
+    <div class="dzgrid">
+      <div class="dz" id="dz-ais">
+        <input type="file" accept="application/pdf" id="f-ais">
+        <h4>AIS <span class="req">START HERE</span></h4>
+        <p>Annual Information Statement PDF.<br>Get it: incometax.gov.in → e-File → AIS → download (PDF).</p>
+        <div class="status" id="st-ais"></div>
+      </div>
+      <div class="dz" id="dz-f16">
+        <input type="file" accept="application/pdf" id="f-f16">
+        <h4>Form 16 <span class="opt">OPTIONAL</span></h4>
+        <p>From your employer (TRACES format reads best). Adds exemptions, professional tax, Chapter VI-A figures.</p>
+        <div class="status" id="st-f16"></div>
+      </div>
+      <div class="dz" id="dz-26as">
+        <input type="file" accept="application/pdf" id="f-26as">
+        <h4>Form 26AS <span class="opt">OPTIONAL</span></h4>
+        <p>TRACES tax-credit statement. Cross-checks the TDS/TCS amounts that actually reached the department.</p>
+        <div class="status" id="st-26as"></div>
+      </div>
+    </div>
+    <div class="pwbox" id="pwbox">
+      <span style="font-size:13px">This PDF is password-protected. AIS password = <b>PAN in lowercase + DOB as DDMMYYYY</b> (e.g. <span class="num">abcpe1234f01011995</span>). Form 16 is usually PAN in lowercase or PAN+DOB.</span>
+      <input type="password" id="pwinput" placeholder="password">
+      <button type="button" id="pwgo">Unlock &amp; read</button>
+    </div>
+    <div id="report"></div>
+    <p class="note">No PDF handy? Skip uploads — every field below is hand-editable, and rows can be added to any table.
+    After parsing, <b>review each section</b>: the extractor is built for the standard AIS layout and flags anything it
+    wasn't sure about, but you are the final check.</p>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="sch" id="s-profile">
+  <div class="head"><span class="tag">PART A</span><h2>Taxpayer</h2><span class="where">Portal: Part A — General (auto-filled there from PAN records)</span></div>
+  <div class="body">
+    <div class="fieldgrid">
+      <div class="field"><div class="k">PAN</div><div class="v"><input class="cell mid" id="p-pan" style="width:140px" placeholder="—"> <button class="copy" data-copyinput="p-pan">copy</button></div></div>
+      <div class="field"><div class="k">Name</div><div class="v"><input class="cell wide" id="p-name" placeholder="—"></div></div>
+      <div class="field"><div class="k">Financial year detected</div><div class="v" id="p-fy">FY 2025-26</div></div>
+      <div class="field"><div class="k">Age on 31 Mar 2026 (affects old-regime slabs)</div><div class="v">
+        <select id="age" style="font-family:var(--mono);font-size:13.5px;border:1px solid var(--rule);padding:4px">
+          <option value="b60" selected>Below 60</option>
+          <option value="s60">60 to 79 (senior)</option>
+          <option value="s80">80 or above</option>
+        </select></div></div>
+    </div>
+    <p class="note">Filing basics for this profile: <b>ITR-2</b> if the capital-gains tables below have any short-term rows or LTCG above ₹1.25L; plain salary + small LTCG can use ITR-1. Due date <b>31 Jul 2026</b> (unless extended) · e-verify within 30 days of submitting · Schedule AL only if total income exceeds ₹50L.</p>
+  </div>
+</section>
+
+<!-- ============ SALARY ============ -->
+<section class="sch" id="s-salary">
+  <div class="head"><span class="tag">SCH S</span><h2>Schedule Salary</h2><span class="where">Portal: Schedule Salary</span></div>
+  <div class="body">
+    <div class="note" id="empList" style="margin:0 0 8px"></div>
+    <table>
+      <tr><th>Field</th><th class="r">Amount (₹)</th><th>Source / portal location</th></tr>
+      <tr><td>Gross salary u/s 17(1)</td><td class="r"><input class="cell" id="sal171" value="0"></td><td class="note" style="border:none">Sch S → 1a · from AIS Annexure II or Form 16</td></tr>
+      <tr><td>Perquisites u/s 17(2)</td><td class="r"><input class="cell" id="sal172" value="0"></td><td class="note" style="border:none">Sch S → 1b</td></tr>
+      <tr><td>Profits in lieu u/s 17(3)</td><td class="r"><input class="cell" id="sal173" value="0"></td><td class="note" style="border:none">Sch S → 1c</td></tr>
+      <tr><td>Exempt allowances u/s 10 — HRA, LTA etc. <b>(old regime only)</b></td><td class="r"><input class="cell" id="exempt10" value="0"></td><td class="note" style="border:none">Form 16 Part B / HRA helper below</td></tr>
+      <tr><td>Professional tax u/s 16(iii) <b>(old regime only)</b></td><td class="r"><input class="cell" id="proftax" value="0"></td><td class="note" style="border:none">Form 16 Part B (₹2,400–2,500 in most levying states; UP levies none)</td></tr>
+      <tr><td>Standard deduction u/s 16(ia)</td><td class="r calc">75,000 new / 50,000 old</td><td class="note" style="border:none">Portal applies automatically</td></tr>
+      <tr class="total"><td>Income under "Salaries" (new regime)</td><td class="r calc" id="salNetNew">—</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CAPITAL GAINS ============ -->
+<section class="sch" id="s-cg">
+  <div class="head"><span class="tag">SCH CG</span><h2>Schedule Capital Gains — STT-paid equity &amp; equity mutual funds</h2><span class="where">Portal: Schedule CG + Schedule 112A</span></div>
+  <div class="body">
+    <h3 style="font-size:14px;margin-bottom:6px">A · Short-term — taxed u/s 111A @ 20%</h3>
+    <table id="stcgTable">
+      <thead><tr><th>Scrip / fund</th><th>Sale date</th><th class="r">Sale value</th><th class="r">Cost</th><th class="r">Gain</th><th></th></tr></thead>
+      <tbody id="stBody"></tbody>
+      <tfoot><tr class="total"><td colspan="2">Totals → portal takes these aggregates</td><td class="r calc" id="stSale">0</td><td class="r calc" id="stCost">0</td><td class="r calc" id="stGain">0</td><td></td></tr></tfoot>
+    </table>
+    <button class="add" type="button" data-add="st">+ add a short-term row</button>
+    <div class="fieldgrid" style="margin-top:10px">
+      <div class="field"><div class="k">Full value of consideration → CG A2(a)</div><div class="v"><span id="cp-stSale">0</span> <button class="copy" data-copyid="cp-stSale">copy</button></div></div>
+      <div class="field"><div class="k">Cost of acquisition → CG A2(b)(i)</div><div class="v"><span id="cp-stCost">0</span> <button class="copy" data-copyid="cp-stCost">copy</button></div></div>
+      <div class="field"><div class="k">STCG u/s 111A → auto-derived</div><div class="v"><span id="cp-stGain">0</span></div></div>
+    </div>
+
+    <h3 style="font-size:14px;margin:22px 0 6px">B · Long-term — taxed u/s 112A @ 12.5% above ₹1,25,000</h3>
+    <table id="ltcgTable">
+      <thead><tr><th>Scrip / fund (ISIN)</th><th>Sale date</th><th class="r">Qty</th><th class="r">Sale value</th><th class="r">Cost (effective)</th><th class="r">Gain</th><th></th></tr></thead>
+      <tbody id="ltBody"></tbody>
+      <tfoot><tr class="total"><td colspan="3">Totals</td><td class="r calc" id="ltSale">0</td><td class="r calc" id="ltCost">0</td><td class="r calc" id="ltGain">0</td><td></td></tr></tfoot>
+    </table>
+    <button class="add" type="button" data-add="lt">+ add a long-term row</button>
+    <div class="okflag" id="ltExemptNote">No long-term rows yet.</div>
+    <p class="note"><b>Portal entry:</b> long-term rows go into Schedule 112A scrip-by-scrip (ISIN, quantity, per-unit prices);
+    short-term goes in as the three aggregates above. Rows tagged <span class="gfbadge">GRANDFATHERED</span> had their cost
+    replaced by the higher of (actual cost, lower of 31-Jan-2018 FMV and sale value) — the 112A rule for pre-2018 holdings;
+    for those, also fill the FMV column in the portal. Rows tagged <span class="gfbadge">COST 0 — VERIFY</span> had no
+    purchase price in AIS: pull it from your broker statement, it may even be a deductible loss.
+    AIS rows marked <b>Inactive</b> (duplicate depository/RTA reporting) are skipped automatically.</p>
+  </div>
+</section>
+
+<!-- ============ OTHER SOURCES ============ -->
+<section class="sch" id="s-os">
+  <div class="head"><span class="tag">SCH OS</span><h2>Schedule Other Sources — dividends &amp; interest</h2><span class="where">Portal: Schedule OS → 1a, 1b</span></div>
+  <div class="body">
+    <table id="divTable">
+      <thead><tr><th>Dividend source</th><th class="r">Amount (₹)</th><th></th></tr></thead>
+      <tbody id="divBody"></tbody>
+      <tfoot><tr class="total"><td>Total dividend → OS 1a</td><td class="r calc" id="divTotal">0</td><td></td></tr></tfoot>
+    </table>
+    <button class="add" type="button" data-add="div">+ add a dividend</button>
+    <table style="margin-top:14px">
+      <tr><td>Savings-account interest → OS 1b</td><td class="r"><input class="cell" id="sbInt" value="0"></td></tr>
+      <tr><td>FD / RD / term-deposit interest → OS 1b</td><td class="r"><input class="cell" id="fdInt" value="0"></td></tr>
+      <tr><td>Any other interest (bonds, P2P, IT-refund interest)</td><td class="r"><input class="cell" id="otInt" value="0"></td></tr>
+      <tr class="total"><td>Income from other sources</td><td class="r calc" id="osTotal">0</td></tr>
+    </table>
+    <p class="note">AIS often misses small interest amounts — sweep every bank account's statement. The portal also wants a
+    quarter-wise dividend split (for 234C interest); it only matters if you owe tax at filing time, and the exact dates are
+    on your bank statement.</p>
+  </div>
+</section>
+
+<!-- ============ DEDUCTIONS ============ -->
+<section class="sch" id="s-ded">
+  <div class="head"><span class="tag">SCH VI-A</span><h2>Deductions — only what was actually paid during FY 2025-26</h2><span class="where">Portal: Schedule VI-A</span></div>
+  <div class="body">
+    <table>
+      <tr><th>Section</th><th class="r">Amount (₹)</th><th>Notes</th></tr>
+      <tr><td>80C — EPF + ELSS + LIC + PPF + tuition + home-loan principal <b>(old only)</b></td><td class="r"><input class="cell" id="d80c" value="0"></td><td class="note" style="border:none">Cap ₹1,50,000 applied automatically; EPF figure is on Form 16</td></tr>
+      <tr><td>80D — health insurance <b>(old only)</b></td><td class="r"><input class="cell" id="d80d" value="0"></td><td class="note" style="border:none">Up to 25,000 self/family + 25,000 parents (50,000 if senior)</td></tr>
+      <tr><td>80CCD(1B) — own NPS <b>(old only)</b></td><td class="r"><input class="cell" id="d80ccd1b" value="0"></td><td class="note" style="border:none">Cap ₹50,000 applied</td></tr>
+      <tr><td>80CCD(2) — <b>employer's</b> NPS contribution <b>(works in BOTH regimes)</b></td><td class="r"><input class="cell" id="d80ccd2" value="0"></td><td class="note" style="border:none">From Form 16 — the one big deduction the new regime allows</td></tr>
+      <tr><td>80TTA / 80TTB — interest deduction <b>(old only)</b></td><td class="r calc" id="d80tta">0</td><td class="note" style="border:none">Auto: under-60 → min(savings interest, 10,000); senior → min(all bank interest, 50,000)</td></tr>
+      <tr><td>Other — 80G donations, 24(b) home-loan interest, 80E… <b>(old only)</b></td><td class="r"><input class="cell" id="dOther" value="0"></td><td class="note" style="border:none">Combined effect</td></tr>
+    </table>
+    <h3 style="font-size:14px;margin:18px 0 4px">HRA exemption helper (old regime only)</h3>
+    <div class="hragrid">
+      <div><label>Basic + DA for the year</label><input id="hraBasic" value="0"></div>
+      <div><label>HRA received for the year</label><input id="hraRecd" value="0"></div>
+      <div><label>Rent paid for the year</label><input id="hraRent" value="0"></div>
+      <div><label>City</label><select id="hraMetro"><option value="0.4" selected>Non-metro (40%)</option><option value="0.5">Metro — Delhi/Mumbai/Kolkata/Chennai (50%)</option></select></div>
+      <div><label>Exempt HRA</label><input id="hraOut" readonly value="0" style="background:var(--green-soft)"></div>
+    </div>
+    <div class="toolrow"><button id="hraApply" type="button">Use this as the Section 10 exemption in Schedule Salary</button></div>
+    <p class="note">Rent above ₹1,00,000/yr needs the landlord's PAN in the employer declaration. Gurgaon/Noida/Bengaluru count as non-metro for HRA.</p>
+  </div>
+</section>
+
+<!-- ============ TDS / TCS ============ -->
+<section class="sch" id="s-tds">
+  <div class="head"><span class="tag">SCH TDS·TCS</span><h2>Taxes already paid on your behalf</h2><span class="where">Portal: Schedules TDS &amp; TCS — auto-filled there from 26AS; verify, don't retype</span></div>
+  <div class="body">
+    <table>
+      <tr><th>Credit</th><th class="r">Amount (₹)</th></tr>
+      <tr><td>TDS on salary (all employers)</td><td class="r"><input class="cell" id="tdsSal" value="0"></td></tr>
+      <tr><td>TDS by others — banks (194A), etc.</td><td class="r"><input class="cell" id="tdsOther" value="0"></td></tr>
+      <tr><td>TCS — car purchase 206C(1F), foreign remittance 206C(1G), etc.</td><td class="r"><input class="cell" id="tcs" value="0"></td></tr>
+      <tr><td>Advance / self-assessment tax already paid for FY 2025-26</td><td class="r"><input class="cell" id="advTax" value="0"></td></tr>
+      <tr class="total"><td>Total credits</td><td class="r calc" id="credits">0</td></tr>
+    </table>
+    <div class="okflag"><b>TCS is the most-forgotten credit.</b> Tax collected on a car above ₹10L, foreign travel packages,
+    or LRS remittances is claimable exactly like TDS — it shows in AIS Part B1 and 26AS Part B.</div>
+  </div>
+</section>
+
+<!-- ============ COMPUTATION ============ -->
+<section class="sch" id="s-comp">
+  <div class="head"><span class="tag">TAX</span><h2>Tax computation — old vs new regime, live</h2><span class="where">FY 2025-26 rates per Finance Act 2025</span></div>
+  <div class="body">
+    <div class="regimes">
+      <div class="regime" id="card-new">
+        <h3>New regime (default) <span class="win" id="win-new" style="display:none">LOWER TAX</span></h3>
+        <table>
+          <tr><td>Total income (rounded u/s 288A)</td><td class="r calc" id="n-ti">—</td></tr>
+          <tr><td>Tax on slab income</td><td class="r calc" id="n-slab">—</td></tr>
+          <tr><td>Tax on STCG @ 20% (111A)</td><td class="r calc" id="n-st">—</td></tr>
+          <tr><td>Tax on LTCG @ 12.5% above ₹1.25L (112A)</td><td class="r calc" id="n-lt">—</td></tr>
+          <tr><td>Surcharge (above ₹50L)</td><td class="r calc" id="n-sur">—</td></tr>
+          <tr><td>Health &amp; education cess 4%</td><td class="r calc" id="n-cess">—</td></tr>
+          <tr class="total"><td>Total tax (rounded u/s 288B)</td><td class="r calc" id="n-total">—</td></tr>
+        </table>
+      </div>
+      <div class="regime" id="card-old">
+        <h3>Old regime <span class="win" id="win-old" style="display:none">LOWER TAX</span></h3>
+        <table>
+          <tr><td>Total income (rounded u/s 288A)</td><td class="r calc" id="o-ti">—</td></tr>
+          <tr><td>Tax on slab income</td><td class="r calc" id="o-slab">—</td></tr>
+          <tr><td>Tax on STCG @ 20% (111A)</td><td class="r calc" id="o-st">—</td></tr>
+          <tr><td>Tax on LTCG @ 12.5% above ₹1.25L (112A)</td><td class="r calc" id="o-lt">—</td></tr>
+          <tr><td>Surcharge (above ₹50L)</td><td class="r calc" id="o-sur">—</td></tr>
+          <tr><td>Health &amp; education cess 4%</td><td class="r calc" id="o-cess">—</td></tr>
+          <tr class="total"><td>Total tax (rounded u/s 288B)</td><td class="r calc" id="o-total">—</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note" id="regimeNote">—</p>
+    <div class="bigresult" id="bigresult">
+      <div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)" id="res-lbl">Result</div>
+      <div class="amt" id="res-amt">—</div></div>
+      <div class="note" style="margin:0" id="res-note"></div>
+    </div>
+    <p class="note">87A rebate (nil tax up to ₹12L new-regime / ₹5L old-regime slab income) and the basic-exemption
+    adjustment against capital gains are applied automatically. Surcharge above ₹50L is added without marginal relief —
+    if you're near a surcharge threshold, trust the portal's figure. 234B/C interest isn't modelled; it only arises if
+    you owe more than ₹10,000 beyond TDS.</p>
+    <div class="toolrow">
+      <button type="button" id="btnSave">Download my entries (.json)</button>
+      <label class="btn">Restore entries <input type="file" id="btnLoad" accept=".json" style="display:none"></label>
+      <button type="button" onclick="window.print()">Print / save as PDF</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COPY MAP ============ -->
+<section class="sch" id="s-map">
+  <div class="head"><span class="tag">MAP</span><h2>Copy-paste map — where each number goes on the portal</h2><span class="where">copies are comma-free, portal-ready</span></div>
+  <div class="body">
+    <table>
+      <tr><th>Portal location</th><th>What to enter</th><th class="r">Value</th><th></th></tr>
+      <tr><td>Schedule Salary → 1a</td><td>Gross salary u/s 17(1)</td><td class="r calc" id="cm-sal">—</td><td><button class="copy" data-copyid="cm-sal">copy</button></td></tr>
+      <tr><td>Schedule CG → A → 2 → (a)</td><td>Full value of consideration (STT-paid)</td><td class="r calc" id="cm-fvc">—</td><td><button class="copy" data-copyid="cm-fvc">copy</button></td></tr>
+      <tr><td>Schedule CG → A → 2 → (b)(i)</td><td>Cost of acquisition</td><td class="r calc" id="cm-coa">—</td><td><button class="copy" data-copyid="cm-coa">copy</button></td></tr>
+      <tr><td>Schedule 112A</td><td>One row per long-term scrip — table in the CG section</td><td class="r">—</td><td></td></tr>
+      <tr><td>Schedule OS → 1a</td><td>Dividend (gross)</td><td class="r calc" id="cm-div">—</td><td><button class="copy" data-copyid="cm-div">copy</button></td></tr>
+      <tr><td>Schedule OS → 1b</td><td>Interest — savings + FD + other</td><td class="r calc" id="cm-int">—</td><td><button class="copy" data-copyid="cm-int">copy</button></td></tr>
+      <tr><td>Schedule VI-A → 80TTA/80TTB (old regime)</td><td>Interest deduction</td><td class="r calc" id="cm-tta">—</td><td><button class="copy" data-copyid="cm-tta">copy</button></td></tr>
+      <tr><td>Schedule TDS</td><td>Verify the auto-filled total matches</td><td class="r calc" id="cm-tds">—</td><td><button class="copy" data-copyid="cm-tds">copy</button></td></tr>
+      <tr><td>Schedule TCS</td><td>Verify the auto-filled total matches</td><td class="r calc" id="cm-tcs">—</td><td><button class="copy" data-copyid="cm-tcs">copy</button></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="sch" id="s-final">
+  <div class="head"><span class="tag">STEP 3</span><h2>Before pressing submit</h2></div>
+  <div class="body">
+    <ul class="docs">
+      <li><input type="checkbox"><div>Portal's pre-filled data matches this sheet — salary, TDS, TCS, dividends, 112A rows. Where AIS and 26AS disagree, <b>26AS wins</b>.</div></li>
+      <li><input type="checkbox"><div>All bank accounts swept for interest AIS missed — under-reported interest is the most common notice trigger.</div></li>
+      <li><input type="checkbox"><div>Capital-gain rows cross-checked against the broker's tax P&amp;L / CAMS-KFintech statement, especially any <span class="gfbadge">COST 0 — VERIFY</span> rows.</div></li>
+      <li><input type="checkbox"><div>Regime picked per the comparison above — for ITR-1/ITR-2 the old-regime choice is a tick inside the return itself, no separate Form 10-IEA.</div></li>
+      <li><input type="checkbox"><div>Refund bank account pre-validated (portal → My Profile → My Bank Account) and PAN–Aadhaar linked.</div></li>
+      <li><input type="checkbox"><div>Tax payable, if any, paid via challan 280 (minor head 300) and the challan entered in the return before submitting.</div></li>
+      <li><input type="checkbox"><div><b>E-verify within 30 days</b> (Aadhaar OTP is fastest) — an unverified return is treated as never filed. Save the ITR-V and the return JSON.</div></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  FY 2025-26 / AY 2026-27 · rates per Finance Act 2025 · single-file worksheet, hand-editable throughout ·
+  documents are parsed locally in your browser · not tax advice — verify against Form 16 / 26AS and the portal's own
+  computation before filing. Share freely; the file contains no one's data until you upload your own.
+</footer>
+
+</div><!-- /wrap -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/*PARSER_START*/
+// ---------- pure parsing helpers (no DOM) ----------
+function tok(s){
+  const m = String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
+  return m.map(x => parseFloat(x.replace(/,/g,'')));
+}
+function lastNumBeforeStatus(line){
+  const i = line.search(/\b(Active|Inactive)\b/);
+  const nums = tok(i >= 0 ? line.slice(0, i) : line);
+  return nums.length ? nums[nums.length-1] : 0;
+}
+
+// ---------- AIS ----------
+function parseAIS(lines){
+  const r = { fy:null, pan:null, name:null, dob:null,
+    employers:[], gross171:0, perq:0, profits:0, annexFound:false, tdsSalary:0,
+    tcsSources:[], tcsTotal:0, dividends:[], divTotal:0,
+    sbInt:0, fdInt:0, othInt:0, tdsOther:0,
+    st:[], lt:[], inactive:0, advTax:0, otherTDSSections:[], notes:[] };
+  let state = 'idle';
+  let cgMeta = null, cgCont = '', cgLast = null, divName = '';
+
+  const finalizeCGRow = () => {
+    if (cgLast){
+      // recover ISIN even when fragmented across wrapped lines (RTA layout)
+      const flat = (cgLast._raw + ' ' + cgCont).replace(/\s+/g,'');
+      const im = flat.match(/IN[EF][A-Z0-9]{9}/);
+      const cont = cgCont
+        .replace(/\bShare(\s+market)?\s+term\b/gi,' ')
+        .replace(/\bOriented\s+Mutual\s+term\b/gi,' ')
+        .replace(/\bOff\s+market\b/gi,' ')
+        .split(/\s+/).filter(t => t &&
+          !/^(\(?redemption\)?|\(?purchase\)?|term|AMC|Market|Oriented|Fund|\)|\()$/i.test(t)).join(' ');
+      let nm = (cgLast.name + ' ' + cont).replace(/\s+/g,' ').trim();
+      if (im && nm.indexOf(im[0]) === -1) nm += '(' + im[0] + ')';
+      if (nm.length > 84){
+        const base = nm.slice(0, 60).replace(/\s+\S*$/,'');
+        nm = base + '…' + (im && base.indexOf(im[0]) === -1 ? '(' + im[0] + ')' : '');
+      }
+      cgLast.name = nm;
+      delete cgLast._raw;
+    }
+    cgCont = ''; cgLast = null;
+  };
+  const flushCG = () => { finalizeCGRow(); cgMeta = null; };
+
+  for (const raw of lines){
+    const line = String(raw).replace(/\s+/g,' ').trim();
+    if (!line) continue;
+    if (/Download ID|Generation Date|IP Address :|Page \d+ of \d+/i.test(line)) continue;
+
+    if (!r.fy){ const m = line.match(/Financial Year\s*:?\s*(\d{4}-\d{2})/i) || (/^(\d{4}-\d{2})$/.test(line) ? line.match(/(\d{4}-\d{2})/) : null); if (m) r.fy = m[1]; }
+    if (!r.pan){
+      const m = line.match(/\b([A-Z]{5}\d{4}[A-Z])\b/);
+      if (m && !/\($/.test(line.slice(0, m.index))){ // avoid TAN-like contexts in parens
+        r.pan = m[1];
+        const nm = line.match(/[A-Z]{5}\d{4}[A-Z]\s+(?:[X*]{2,}[X* ]*\d{0,4}\s+)?([A-Z][A-Z .]{4,})$/);
+        if (nm) r.name = nm[1].trim();
+      }
+    }
+    if (!r.dob){ const m = line.match(/^(\d{2}\/\d{2}\/\d{4})\s+\d{10}\b/); if (m) r.dob = m[1]; }
+
+    // ---- section switches ----
+    if (/Salary received \(Section 192\)/i.test(line)){
+      flushCG(); state = 'salTDS';
+      const tan = line.match(/\(([A-Z]{4}\d{5}[A-Z])\)/);
+      const tail = (line.split(/Salary received \(Section 192\)/i)[1] || '');
+      const name = tail.replace(/\([A-Z]{4}\d{5}[A-Z]\).*/, '').trim();
+      const nums = tok(tail);
+      r.employers.push({ name, tan: tan ? tan[1] : '', amount: nums.length ? nums[nums.length-1] : 0 });
+      continue;
+    }
+    if (/Annexure II/i.test(line)){ flushCG(); state = 'annex'; continue; }
+    if (/\(Section 206C/i.test(line)){
+      flushCG(); state = 'tcs';
+      const tan = line.match(/\(([A-Z]{4}\d{5}[A-Z])\)/);
+      const nm = (line.split(/206C\)/i)[1] || '').replace(/\([A-Z]{4}\d{5}[A-Z]\).*/, '').trim();
+      r.tcsSources.push({ name: nm, tan: tan ? tan[1] : '' });
+      continue;
+    }
+    if (/Dividend income \(SFT-015\)/i.test(line)){
+      flushCG(); state = 'div';
+      divName = (line.split(/\(SFT-015\)/i)[1] || '').replace(/\([A-Z0-9.\s]+\)/g, '').replace(/\s+\d+\s+[\d,]+(\.\d+)?$/, '').trim();
+      continue;
+    }
+    if (/Interest income \(SFT-016\)/i.test(line)){
+      flushCG();
+      state = /Savings|\(SB\)/i.test(line) ? 'intSB' : (/Term|Deposit|\(TD\)/i.test(line) ? 'intTD' : 'intOth');
+      continue;
+    }
+    if (/Sale of listed equity share|Sale of unit of equity|Sale of unit of business trust/i.test(line)){
+      flushCG(); state = 'cg';
+      cgMeta = { rta: /\(RTA\)/i.test(line) };
+      continue;
+    }
+    if (/Purchase of (securities|mutual fund|immovable|time deposit)/i.test(line)){ flushCG(); state = 'skip'; continue; }
+    if (/TDS-194A|Interest other than securities/i.test(line)){ flushCG(); state = 'tdsInt'; continue; }
+    if (/\(Section \d+[A-Z]*\)/i.test(line) && /TDS-/i.test(line)){
+      flushCG(); state = 'tdsGen';
+      r.otherTDSSections.push(line.slice(0, 100));
+      continue;
+    }
+    if (/relating to payment of taxes|Part B3/i.test(line)){ flushCG(); state = 'paid'; continue; }
+    if (/demand and refund|Part B[4-9]/i.test(line)){ flushCG(); state = 'idle'; continue; }
+
+    // ---- per-state row handling ----
+    if (state === 'cg'){
+      const isRow = /\b(Active|Inactive)\b/.test(line) && /\d{2}\/\d{2}\/\d{4}/.test(line) && /\b(Long|Short)\b/i.test(line);
+      if (isRow){
+        finalizeCGRow();
+        cgLast = parseCGLine(line, cgMeta, r);
+      } else if (cgLast && !/SR\.|INFORMATION|QUANTITY|CONSIDERATION|ACQUISITION|STATU|TRANSFER|Financial Year/i.test(line)
+                 && !/^[A-Z]{5}\d{4}[A-Z]\s/.test(line)){
+        cgCont += ' ' + line;
+      }
+      continue;
+    }
+    if (state === 'skip' || state === 'idle') continue;
+
+    if (state === 'paid'){
+      const m = line.match(/(\d{4}-\d{2})/);
+      const head = line.match(/\bSelf\b(\s*Assessment)?|\bAdvance\b(\s*Tax)?/i);
+      if (m && head && r.fy && m[1] === r.fy){
+        const nums = tok(line.split(head[0])[1] || '');
+        r.advTax += nums.length >= 5 ? nums[4] : (nums[0] || 0);
+      }
+      continue;
+    }
+
+    const stat = /\b(Active|Inactive)\b/.exec(line);
+    if (!stat) continue;
+    const active = stat[1] === 'Active';
+    if (!active){ r.inactive++; continue; }
+    const amt = lastNumBeforeStatus(line);
+
+    if (state === 'salTDS' && /Q[1-4]\(/i.test(line)) r.tdsSalary += amt;
+    else if (state === 'tcs' && /Q[1-4]\(/i.test(line)) r.tcsTotal += amt;
+    else if (state === 'div'){ r.dividends.push({ name: divName, amount: amt }); r.divTotal += amt; }
+    else if (state === 'intSB') r.sbInt += amt;
+    else if (state === 'intTD') r.fdInt += amt;
+    else if (state === 'intOth') r.othInt += amt;
+    else if (state === 'tdsInt' || state === 'tdsGen'){ if (/Q[1-4]\(/i.test(line)) r.tdsOther += amt; }
+    else if (state === 'annex'){
+      const nums = tok(line.slice(0, line.search(/\b(Active|Inactive)\b/)));
+      const n = nums.length;
+      if (n >= 4){ r.gross171 += nums[n-4]; r.perq += nums[n-3]; r.profits += nums[n-2]; r.annexFound = true; }
+    }
+  }
+  flushCG();
+  if (!r.annexFound && r.employers.length) r.gross171 = r.employers.reduce((a,e)=>a+e.amount,0);
+  return r;
+}
+
+function parseCGLine(line, meta, r){
+  const statM = /\b(Active|Inactive)\b/.exec(line);
+  const dateM = line.match(/\d{2}\/\d{2}\/\d{4}/);
+  if (!statM || !dateM) return null;
+  // asset type = LAST Long/Short keyword before the status word (names sit earlier in the line)
+  let termM = null, m;
+  const re = /\b(Long|Short)\b/ig;
+  while ((m = re.exec(line)) && m.index < statM.index) termM = m;
+  if (!termM) return null;
+  if (statM[1] === 'Inactive'){ r.inactive++; return null; }
+  const nums = tok(line.slice(termM.index + termM[0].length, statM.index));
+  let q=0, cons=0, cost=0, fmv=0;
+  if (meta && meta.rta && nums.length >= 8){ q=nums[0]; cons=nums[2]; cost=nums[4]; fmv=nums[6]; }
+  else if (nums.length >= 7){ q=nums[0]; cons=nums[2]; cost=nums[3]; fmv=nums[5]; }
+  else if (nums.length >= 4){ q=nums[0]; cons=nums[2]; cost=nums[3]; }
+  else return null;
+  let pre = line.slice(dateM.index + dateM[0].length, termM.index);
+  const segs = pre.split(/Listed Equity|Unit of Equity|Unit of\b/i);
+  let name = segs[0].replace(/\s+/g,' ').trim();
+  if (!name && segs[1]) // RTA layout: class column precedes the fund name
+    name = segs[1].split(/\bAMC\b|\bMarket\b/i)[0].replace(/\s+/g,' ').trim();
+  const row = { name, date: dateM[0], qty:q, sale:cons, cost, rawCost:cost, _raw: line };
+  if (/long/i.test(termM[1])){
+    let eff = cost, gf = false;
+    if (fmv > 0){
+      const g = Math.max(cost, Math.min(fmv, cons));
+      if (Math.abs(g - cost) > 0.01){ eff = g; gf = true; }
+    }
+    row.cost = eff; row.fmv = fmv; row.gf = gf;
+    r.lt.push(row);
+  } else {
+    r.st.push(row);
+  }
+  return row;
+}
+
+// ---------- Form 16 (TRACES layout, best effort) ----------
+function parseForm16(lines){
+  const out = { found:{}, tds:0 };
+  const grab = line => { const n = tok(line); return n.length ? n[n.length-1] : 0; };
+  for (const raw of lines){
+    const line = String(raw).replace(/\s+/g,' ').trim();
+    if (/section 17\(1\)/i.test(line) && !out.found.s171) out.found.s171 = grab(line);
+    else if (/section 17\(2\)/i.test(line) && !out.found.s172) out.found.s172 = grab(line);
+    else if (/section 17\(3\)/i.test(line) && !out.found.s173) out.found.s173 = grab(line);
+    else if (/exemption claimed under section 10/i.test(line) && !out.found.exempt10) out.found.exempt10 = grab(line);
+    else if (/section 16\(iii\)|tax on employment/i.test(line) && !out.found.proftax) out.found.proftax = grab(line);
+    else if (/section 80CCD\(1B\)/i.test(line) && !out.found.d80ccd1b) out.found.d80ccd1b = grab(line);
+    else if (/section 80CCD\(2\)/i.test(line) && !out.found.d80ccd2) out.found.d80ccd2 = grab(line);
+    else if (/under section 80C[\s,(]/i.test(line) && !out.found.d80c) out.found.d80c = grab(line);
+    else if (/section 80D[\s,(]/i.test(line) && !out.found.d80d) out.found.d80d = grab(line);
+    else if (/^Total \(Rs\.?\)/i.test(line)){ const n = tok(line); if (n.length >= 2) out.tds = Math.max(out.tds, n[1]); }
+    else if (/total amount of tax deducted/i.test(line)) out.tds = Math.max(out.tds, grab(line));
+  }
+  return out;
+}
+
+// ---------- Form 26AS (TRACES text layout, best effort) ----------
+function parse26AS(lines){
+  const out = { deductors:[], collectors:[], part:'' };
+  for (const raw of lines){
+    const line = String(raw).replace(/\s+/g,' ').trim();
+    if (/^PART[\s-]*A\b/i.test(line)) { out.part = 'A'; continue; }
+    if (/^PART[\s-]*B\b/i.test(line)) { out.part = 'B'; continue; }
+    if (/^PART[\s-]*[C-Z]/i.test(line)) { out.part = ''; continue; }
+    const m = line.match(/^(?:\d+\s+)?([A-Z][A-Z0-9 .,&()'-]+?)\s+([A-Z]{4}\d{5}[A-Z])\s+([\d,.]+)\s+([\d,.]+)(?:\s+([\d,.]+))?/);
+    if (m && (out.part === 'A' || out.part === 'B')){
+      const row = { name: m[1].trim(), tan: m[2],
+        paid: parseFloat(m[3].replace(/,/g,'')),
+        tax: parseFloat((m[5] || m[4]).replace(/,/g,'')) };
+      (out.part === 'A' ? out.deductors : out.collectors).push(row);
+    }
+  }
+  return out;
+}
+/*PARSER_END*/
+</script>
+
+<script>
+// ================= runtime: extraction, UI, computation =================
+const $ = id => document.getElementById(id);
+const N = el => { const v = parseFloat(String(el.value).replace(/,/g,'')); return isNaN(v) ? 0 : v; };
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const fmtSet = (id, n) => { const e = $(id); e.textContent = Math.round(n).toLocaleString('en-IN'); e.dataset.plain = String(Math.round(n)); };
+const round10 = n => Math.round(n/10)*10;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- pdf.js text extraction ----------
+async function extractLines(file, password){
+  if (!window.pdfjsLib) throw new Error('pdfjs-missing');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data = await file.arrayBuffer();
+  const doc = await pdfjsLib.getDocument({ data, password: password || undefined }).promise;
+  const lines = [];
+  for (let p = 1; p <= doc.numPages; p++){
+    const page = await doc.getPage(p);
+    const tc = await page.getTextContent();
+    const rows = new Map();
+    for (const it of tc.items){
+      if (!it.str || !it.str.trim()) continue;
+      const y = Math.round(it.transform[5] / 3);
+      if (!rows.has(y)) rows.set(y, []);
+      rows.get(y).push({ x: it.transform[4], s: it.str });
+    }
+    [...rows.keys()].sort((a,b) => b - a).forEach(y => {
+      lines.push(rows.get(y).sort((a,b) => a.x - b.x).map(o => o.s).join(' '));
+    });
+    lines.push('');
+  }
+  return lines;
+}
+
+// ---------- upload wiring ----------
+const report = [];
+function logR(cls, msg){ report.push({cls, msg}); const el = $('report'); el.style.display = 'block';
+  el.innerHTML = report.map(r => '<div class="' + r.cls + '">' + r.msg + '</div>').join(''); }
+
+let pendingPw = null; // {file, kind}
+function wireDZ(dzId, inputId, kind){
+  const dz = $(dzId), inp = $(inputId);
+  dz.addEventListener('click', () => inp.click());
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over');
+    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0], kind); });
+  inp.addEventListener('change', () => { if (inp.files[0]) handleFile(inp.files[0], kind); inp.value = ''; });
+}
+wireDZ('dz-ais', 'f-ais', 'ais');
+wireDZ('dz-f16', 'f-f16', 'f16');
+wireDZ('dz-26as', 'f-26as', '26as');
+$('pwgo').addEventListener('click', () => {
+  if (pendingPw) handleFile(pendingPw.file, pendingPw.kind, $('pwinput').value.trim());
+});
+$('pwinput').addEventListener('keydown', e => { if (e.key === 'Enter') $('pwgo').click(); });
+
+const dzOf = { ais:'dz-ais', f16:'dz-f16', '26as':'dz-26as' };
+const stOf = { ais:'st-ais', f16:'st-f16', '26as':'st-26as' };
+
+async function handleFile(file, kind, password){
+  const dz = $(dzOf[kind]), st = $(stOf[kind]);
+  dz.classList.remove('err'); st.textContent = 'reading ' + file.name + '…';
+  try {
+    const lines = await extractLines(file, password);
+    $('pwbox').classList.remove('show'); pendingPw = null;
+    if (kind === 'ais') applyAIS(parseAIS(lines));
+    if (kind === 'f16') applyF16(parseForm16(lines));
+    if (kind === '26as') apply26AS(parse26AS(lines));
+    dz.classList.add('ok'); st.textContent = file.name + ' ✓';
+    recompute();
+    $('report').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err){
+    if (err && (err.name === 'PasswordException' || /password/i.test(String(err.message)))){
+      pendingPw = { file, kind };
+      $('pwbox').classList.add('show');
+      st.textContent = 'locked — enter password below';
+      $('pwinput').focus();
+    } else if (String(err.message) === 'pdfjs-missing'){
+      dz.classList.add('err');
+      st.textContent = 'PDF reader failed to load (offline?) — enter values manually below';
+    } else {
+      dz.classList.add('err');
+      st.textContent = 'could not read this PDF — enter values manually below';
+      logR('err', esc(file.name) + ': ' + esc(err.message || err));
+    }
+  }
+}
+
+// ---------- dynamic rows ----------
+function addST(name, date, sale, cost){
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td><input class="cell wide" value="' + esc(name) + '" placeholder="scrip / fund"></td>' +
+    '<td><input class="cell mid" value="' + esc(date) + '" placeholder="dd/mm/yyyy"></td>' +
+    '<td class="r"><input class="cell sale" value="' + sale + '"></td>' +
+    '<td class="r"><input class="cell cost" value="' + cost + '"></td>' +
+    '<td class="r calc g"></td><td><button class="del" type="button" title="remove">×</button></td>';
+  $('stBody').appendChild(tr);
+}
+function addLT(name, date, qty, sale, cost, badge){
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td><input class="cell wide" value="' + esc(name) + '" placeholder="scrip / fund (ISIN)">' + (badge || '') + '</td>' +
+    '<td><input class="cell mid" value="' + esc(date) + '" placeholder="dd/mm/yyyy"></td>' +
+    '<td class="r"><input class="cell tiny" value="' + qty + '"></td>' +
+    '<td class="r"><input class="cell sale" value="' + sale + '"></td>' +
+    '<td class="r"><input class="cell cost" value="' + cost + '"></td>' +
+    '<td class="r calc g"></td><td><button class="del" type="button" title="remove">×</button></td>';
+  $('ltBody').appendChild(tr);
+}
+function addDiv(name, amount){
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td><input class="cell wide" value="' + esc(name) + '" placeholder="company / fund"></td>' +
+    '<td class="r"><input class="cell div" value="' + amount + '"></td>' +
+    '<td><button class="del" type="button" title="remove">×</button></td>';
+  $('divBody').appendChild(tr);
+}
+document.addEventListener('click', e => {
+  const del = e.target.closest('button.del');
+  if (del){ del.closest('tr').remove(); recompute(); return; }
+  const add = e.target.closest('button.add');
+  if (add){
+    if (add.dataset.add === 'st') addST('', '', 0, 0);
+    if (add.dataset.add === 'lt') addLT('', '', '', 0, 0, '');
+    if (add.dataset.add === 'div') addDiv('', 0);
+    recompute();
+  }
+});
+
+// ---------- applying parsed data ----------
+function applyAIS(a){
+  report.length = 0;
+  logR('ok', 'AIS read' + (a.fy ? ' — FY ' + esc(a.fy) : ''));
+  if (a.fy && a.fy !== '2025-26') logR('warn', 'This worksheet uses FY 2025-26 (AY 2026-27) tax rules, but the AIS is for FY ' + esc(a.fy) + ' — slab math may not apply.');
+  if (a.pan){ $('p-pan').value = a.pan; logR('ok', 'PAN ' + esc(a.pan) + (a.name ? ' — ' + esc(a.name) : '')); }
+  if (a.name) $('p-name').value = a.name;
+  if (a.fy) $('p-fy').textContent = 'FY ' + a.fy;
+
+  $('sal171').value = Math.round(a.gross171);
+  $('sal172').value = Math.round(a.perq);
+  $('sal173').value = Math.round(a.profits);
+  $('tdsSal').value = Math.round(a.tdsSalary);
+  if (a.employers.length){
+    $('empList').innerHTML = '<b>Employers in AIS:</b> ' + a.employers.map(e =>
+      esc(e.name) + (e.tan ? ' (' + e.tan + ')' : '') + ' — ' + inr(e.amount)).join(' · ');
+    logR('ok', 'Salary ' + inr(a.gross171) + (a.annexFound ? ' (Annexure II)' : ' (TDS-192 header)') + ' · TDS ' + inr(a.tdsSalary));
+  } else logR('warn', 'No salary section found — fill Schedule Salary by hand if you had one.');
+
+  $('tcs').value = Math.round(a.tcsTotal);
+  if (a.tcsTotal) logR('ok', 'TCS ' + inr(a.tcsTotal) + ' (' + a.tcsSources.map(t => esc(t.name)).join(', ') + ') — claimed as a credit');
+  if (a.tdsOther){ $('tdsOther').value = Math.round(a.tdsOther); logR('ok', 'TDS by others ' + inr(a.tdsOther)); }
+  if (a.advTax){ $('advTax').value = Math.round(a.advTax); logR('ok', 'Advance/self-assessment tax for this FY ' + inr(a.advTax)); }
+
+  $('divBody').innerHTML = '';
+  a.dividends.forEach(d => addDiv(d.name, Math.round(d.amount)));
+  if (a.dividends.length) logR('ok', a.dividends.length + ' dividend credit(s), total ' + inr(a.divTotal));
+  $('sbInt').value = Math.round(a.sbInt);
+  $('fdInt').value = Math.round(a.fdInt);
+  $('otInt').value = Math.round(a.othInt);
+  if (a.sbInt || a.fdInt || a.othInt) logR('ok', 'Interest — savings ' + inr(a.sbInt) + ', deposits ' + inr(a.fdInt) + ', other ' + inr(a.othInt));
+
+  $('stBody').innerHTML = ''; $('ltBody').innerHTML = '';
+  a.st.forEach(t => addST(t.name, t.date, Math.round(t.sale), Math.round(t.cost*100)/100));
+  a.lt.forEach(t => {
+    let badge = '';
+    if (t.gf) badge = '<span class="gfbadge">GRANDFATHERED</span>';
+    if (t.rawCost === 0 && !t.gf) badge = '<span class="gfbadge">COST 0 — VERIFY</span>';
+    if (t.rawCost === 0 && t.gf) badge = '<span class="gfbadge">GRANDFATHERED</span><span class="gfbadge">COST 0 — VERIFY</span>';
+    addLT(t.name, t.date, t.qty, Math.round(t.sale), Math.round(t.cost*100)/100, badge);
+  });
+  const stNet = a.st.reduce((s,t) => s + t.sale - t.cost, 0);
+  const ltNet = a.lt.reduce((s,t) => s + t.sale - t.cost, 0);
+  if (a.st.length) logR('ok', a.st.length + ' short-term row(s), net ' + inr(stNet));
+  if (a.lt.length) logR('ok', a.lt.length + ' long-term row(s), net ' + inr(ltNet) + (ltNet <= 125000 ? ' — inside the ₹1.25L exemption' : ''));
+  const zeroCost = a.lt.filter(t => t.rawCost === 0).length + a.st.filter(t => t.cost === 0).length;
+  if (zeroCost) logR('warn', zeroCost + ' row(s) had ₹0 cost in AIS — verify the buy price from your broker statement (a real cost could even make it a loss).');
+  if (a.inactive) logR('warn', a.inactive + ' Inactive row(s) skipped — duplicate reporting by depository and RTA; do not add them back.');
+  a.otherTDSSections.forEach(s => logR('warn', 'Found another TDS section I did not classify — review: ' + esc(s)));
+  logR('ok', 'Everything above is editable. Cross-check against 26AS before filing.');
+}
+
+function applyF16(f){
+  const map = { s171:'sal171', s172:'sal172', s173:'sal173', exempt10:'exempt10', proftax:'proftax',
+    d80c:'d80c', d80d:'d80d', d80ccd1b:'d80ccd1b', d80ccd2:'d80ccd2' };
+  let n = 0;
+  for (const k in f.found){ if (f.found[k] && map[k]){ $(map[k]).value = Math.round(f.found[k]); n++; } }
+  if (f.tds){ $('tdsSal').value = Math.round(f.tds); n++; }
+  logR(n ? 'ok' : 'warn', n ? 'Form 16: filled ' + n + ' field(s) — review Schedule Salary & deductions.'
+    : 'Form 16: layout not recognised (non-TRACES formats vary a lot) — copy the numbers in by hand.');
+}
+
+function apply26AS(t){
+  const tdsTotal = t.deductors.reduce((s,d) => s + d.tax, 0);
+  const tcsTotal = t.collectors.reduce((s,d) => s + d.tax, 0);
+  if (!t.deductors.length && !t.collectors.length){
+    logR('warn', '26AS: no deductor rows recognised — verify TDS/TCS by eye on TRACES instead.');
+    return;
+  }
+  t.deductors.forEach(d => logR('ok', '26AS TDS — ' + esc(d.name) + ' (' + d.tan + '): ' + inr(d.tax)));
+  t.collectors.forEach(d => logR('ok', '26AS TCS — ' + esc(d.name) + ' (' + d.tan + '): ' + inr(d.tax)));
+  if (tdsTotal){
+    const cur = N($('tdsSal')) + N($('tdsOther'));
+    if (cur && Math.abs(cur - tdsTotal) > 1)
+      logR('warn', '26AS total TDS ' + inr(tdsTotal) + ' differs from current entries ' + inr(cur) + ' — 26AS prevails; adjust the TDS fields.');
+    else if (!cur) $('tdsSal').value = Math.round(tdsTotal);
+    else logR('ok', '26AS TDS matches the AIS figures.');
+  }
+  if (tcsTotal){
+    if (N($('tcs')) && Math.abs(N($('tcs')) - tcsTotal) > 1)
+      logR('warn', '26AS total TCS ' + inr(tcsTotal) + ' differs from current entry ' + inr(N($('tcs'))) + ' — 26AS prevails.');
+    else $('tcs').value = Math.round(tcsTotal);
+  }
+}
+
+// ---------- computation ----------
+const NEW_SLABS = [[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+function oldSlabs(){
+  const age = $('age').value;
+  const ex = age === 's80' ? 500000 : age === 's60' ? 300000 : 250000;
+  return [[ex,0],[Math.max(ex,500000),.05],[1000000,.20],[Infinity,.30]];
+}
+function slabTax(ti, slabs){
+  let t = 0, prev = 0;
+  for (const [cap, rate] of slabs){
+    if (ti > prev) t += (Math.min(ti, cap) - prev) * rate;
+    prev = cap;
+    if (ti <= cap) break;
+  }
+  return t;
+}
+function sumTable(bodyId){
+  let sale = 0, cost = 0;
+  document.querySelectorAll('#' + bodyId + ' tr').forEach(tr => {
+    const s = N(tr.querySelector('.sale')), c = N(tr.querySelector('.cost'));
+    const g = s - c;
+    const cell = tr.querySelector('.g');
+    cell.textContent = Math.round(g).toLocaleString('en-IN');
+    cell.classList.toggle('neg', g < 0);
+    sale += s; cost += c;
+  });
+  return { sale, cost, gain: Math.round(sale) - Math.round(cost) };
+}
+function regimeCalc(kind, normalIncome, stcg, ltcg){
+  const basicEx = kind === 'new' ? 400000 : oldSlabs()[0][0];
+  const stcgPos = Math.max(0, stcg);
+  const ltcgAdj = Math.max(0, ltcg + Math.min(0, stcg));
+  const slack  = Math.max(0, basicEx - normalIncome);
+  const stBase = Math.max(0, stcgPos - slack);
+  const slack2 = Math.max(0, slack - stcgPos);
+  const ltBase = Math.max(0, ltcgAdj - 125000 - slack2);
+  const ti = Math.round((normalIncome + stcgPos + ltcgAdj)/10)*10;
+  let slab = slabTax(normalIncome, kind === 'new' ? NEW_SLABS : oldSlabs());
+  let stTax = stBase * 0.20, ltTax = ltBase * 0.125;
+  if (kind === 'new' && ti <= 1200000){ slab -= Math.min(60000, slab); }
+  if (kind === 'old' && ti <= 500000){
+    const r = Math.min(12500, slab + stTax);
+    const fromSlab = Math.min(r, slab);
+    slab -= fromSlab; stTax -= (r - fromSlab);
+  }
+  let base = slab + stTax + ltTax;
+  // 87A marginal relief (new regime): tax cannot exceed income over ₹12L
+  if (kind === 'new' && ti > 1200000){
+    const excess = ti - 1200000;
+    if (base > excess) base = excess;
+  }
+  let surRate = 0;
+  if (ti > 20000000) surRate = .25; else if (ti > 10000000) surRate = .15; else if (ti > 5000000) surRate = .10;
+  const sur = base * surRate;
+  const cess = (base + sur) * 0.04;
+  const total = round10(base + sur + cess);
+  return { ti, slab, stTax, ltTax, sur, cess, total };
+}
+
+function recompute(){
+  const st = sumTable('stBody');
+  const lt = sumTable('ltBody');
+  fmtSet('stSale', st.sale); fmtSet('stCost', st.cost); fmtSet('stGain', st.gain);
+  fmtSet('ltSale', lt.sale); fmtSet('ltCost', lt.cost); fmtSet('ltGain', lt.gain);
+  ['stSale','stCost','stGain'].forEach((id,i) => {
+    const t = ['cp-stSale','cp-stCost','cp-stGain'][i];
+    $(t).textContent = $(id).textContent; $(t).dataset.plain = $(id).dataset.plain;
+  });
+  const hasLT = document.querySelectorAll('#ltBody tr').length > 0;
+  const ltTaxable = Math.max(0, lt.gain - 125000);
+  $('ltExemptNote').innerHTML = !hasLT ? 'No long-term rows yet.'
+    : lt.gain <= 125000
+      ? '<b>Tax on these long-term gains: ₹0.</b> ' + inr(Math.max(0,lt.gain)) + ' is within the ₹1,25,000 annual exemption u/s 112A.'
+      : '<b>Taxable LTCG after the ₹1,25,000 exemption: ' + inr(ltTaxable) + '</b> — taxed at 12.5%.';
+
+  let div = 0; document.querySelectorAll('.div').forEach(e => div += N(e));
+  fmtSet('divTotal', div);
+  const interest = N($('sbInt')) + N($('fdInt')) + N($('otInt'));
+  const os = div + interest;
+  fmtSet('osTotal', os);
+  const senior = $('age').value !== 'b60';
+  const tta = senior ? Math.min(50000, N($('sbInt')) + N($('fdInt'))) : Math.min(10000, N($('sbInt')));
+  fmtSet('d80tta', tta);
+
+  const gross = N($('sal171')) + N($('sal172')) + N($('sal173'));
+  const hasSalary = gross > 0;
+  const stdNew = hasSalary ? 75000 : 0, stdOld = hasSalary ? 50000 : 0;
+  const salNew = Math.max(0, gross - stdNew);
+  const salOld = Math.max(0, gross - N($('exempt10')) - stdOld - N($('proftax')));
+  fmtSet('salNetNew', salNew);
+
+  const dedNew = N($('d80ccd2'));
+  const dedOld = Math.min(150000, N($('d80c'))) + N($('d80d')) + Math.min(50000, N($('d80ccd1b'))) + N($('d80ccd2')) + tta + N($('dOther'));
+
+  const rNew = regimeCalc('new', Math.max(0, salNew + os - dedNew), st.gain, lt.gain);
+  const rOld = regimeCalc('old', Math.max(0, salOld + os - dedOld), st.gain, lt.gain);
+  const put = (p, r) => { fmtSet(p+'-ti', r.ti); fmtSet(p+'-slab', r.slab); fmtSet(p+'-st', r.stTax);
+    fmtSet(p+'-lt', r.ltTax); fmtSet(p+'-sur', r.sur); fmtSet(p+'-cess', r.cess); fmtSet(p+'-total', r.total); };
+  put('n', rNew); put('o', rOld);
+
+  const newWins = rNew.total <= rOld.total;
+  $('card-new').classList.toggle('winner', newWins);
+  $('card-old').classList.toggle('winner', !newWins);
+  $('win-new').style.display = newWins ? '' : 'none';
+  $('win-old').style.display = newWins ? 'none' : '';
+  const saved = Math.abs(rOld.total - rNew.total);
+  $('regimeNote').textContent = (newWins
+    ? 'New regime saves ' + inr(saved) + ' over the old regime with current inputs.'
+    : 'Old regime saves ' + inr(saved) + ' with current inputs — your deductions have crossed the break-even.');
+
+  const credits = N($('tdsSal')) + N($('tdsOther')) + N($('tcs')) + N($('advTax'));
+  fmtSet('credits', credits);
+  const best = newWins ? rNew : rOld;
+  const net = best.total - credits;
+  const big = $('bigresult');
+  if (net <= 0){
+    big.className = 'bigresult refund';
+    $('res-lbl').textContent = 'Expected refund';
+    $('res-amt').textContent = inr(-net);
+    $('res-note').textContent = 'Tax ' + inr(best.total) + ' (' + (newWins ? 'new' : 'old') + ' regime) against credits of ' + inr(credits) + '. Refunds usually land 2–5 weeks after e-verification.';
+  } else {
+    big.className = 'bigresult payable';
+    $('res-lbl').textContent = 'Tax payable before filing';
+    $('res-amt').textContent = inr(net);
+    $('res-note').textContent = 'Pay as self-assessment tax (challan 280, minor head 300) before submitting, then enter the challan in the return.';
+  }
+  $('sb-regime').textContent = newWins ? 'New' : 'Old';
+  $('sb-tax').textContent = inr(best.total);
+  const pill = $('sb-result');
+  pill.textContent = net <= 0 ? 'Refund ' + inr(-net) : 'Payable ' + inr(net);
+  pill.classList.toggle('payable', net > 0);
+
+  fmtSet('cm-sal', gross); fmtSet('cm-fvc', st.sale); fmtSet('cm-coa', st.cost);
+  fmtSet('cm-div', div); fmtSet('cm-int', interest); fmtSet('cm-tta', tta);
+  fmtSet('cm-tds', N($('tdsSal')) + N($('tdsOther'))); fmtSet('cm-tcs', N($('tcs')));
+
+  const basic = N($('hraBasic')), recd = N($('hraRecd')), rent = N($('hraRent')), pct = parseFloat($('hraMetro').value);
+  const ex = Math.max(0, Math.min(recd, rent - 0.10*basic, pct*basic));
+  $('hraOut').value = Math.round(ex).toLocaleString('en-IN');
+  $('hraOut').dataset.plain = String(Math.round(ex));
+}
+
+document.addEventListener('input', recompute);
+document.addEventListener('change', recompute);
+$('hraApply').addEventListener('click', () => {
+  $('exempt10').value = $('hraOut').dataset.plain || 0;
+  recompute();
+  $('s-salary').scrollIntoView({ behavior:'smooth' });
+});
+
+// ---------- copy buttons ----------
+function copyText(txt, btn){
+  const done = () => { btn.classList.add('done'); btn.textContent = 'copied';
+    setTimeout(() => { btn.classList.remove('done'); btn.textContent = 'copy'; }, 1100); };
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); done(); } catch(e){} document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  else fallback();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.copy');
+  if (!b) return;
+  let txt = b.dataset.copy;
+  if (!txt && b.dataset.copyid){ const t = $(b.dataset.copyid); txt = t.dataset.plain || t.textContent.replace(/[₹,\s]/g,''); }
+  if (!txt && b.dataset.copyinput) txt = $(b.dataset.copyinput).value;
+  if (txt != null) copyText(txt, b);
+});
+
+// ---------- save / restore (rebuilds dynamic rows) ----------
+$('btnSave').addEventListener('click', () => {
+  const snap = {
+    fields: {}, st: [], lt: [], div: [],
+    profile: { pan: $('p-pan').value, name: $('p-name').value, age: $('age').value }
+  };
+  ['sal171','sal172','sal173','exempt10','proftax','sbInt','fdInt','otInt','d80c','d80d','d80ccd1b','d80ccd2','dOther',
+   'tdsSal','tdsOther','tcs','advTax','hraBasic','hraRecd','hraRent'].forEach(k => snap.fields[k] = $(k).value);
+  document.querySelectorAll('#stBody tr').forEach(tr => {
+    const i = tr.querySelectorAll('input');
+    snap.st.push([i[0].value, i[1].value, i[2].value, i[3].value]);
+  });
+  document.querySelectorAll('#ltBody tr').forEach(tr => {
+    const i = tr.querySelectorAll('input');
+    snap.lt.push([i[0].value, i[1].value, i[2].value, i[3].value, i[4].value]);
+  });
+  document.querySelectorAll('#divBody tr').forEach(tr => {
+    const i = tr.querySelectorAll('input');
+    snap.div.push([i[0].value, i[1].value]);
+  });
+  const blob = new Blob([JSON.stringify(snap, null, 1)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'itr-worksheet-entries.json';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+$('btnLoad').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const s = JSON.parse(r.result);
+      for (const k in (s.fields || {})) if ($(k)) $(k).value = s.fields[k];
+      if (s.profile){ $('p-pan').value = s.profile.pan || ''; $('p-name').value = s.profile.name || ''; if (s.profile.age) $('age').value = s.profile.age; }
+      $('stBody').innerHTML = ''; (s.st || []).forEach(x => addST(x[0], x[1], x[2], x[3]));
+      $('ltBody').innerHTML = ''; (s.lt || []).forEach(x => addLT(x[0], x[1], x[2], x[3], x[4], ''));
+      $('divBody').innerHTML = ''; (s.div || []).forEach(x => addDiv(x[0], x[1]));
+      recompute();
+    } catch(err){ alert('Could not read that file.'); }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+});
+
+recompute();
+</script>
+</body>
+</html>
